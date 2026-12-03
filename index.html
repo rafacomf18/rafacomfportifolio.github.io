@@ -89,6 +89,27 @@ a.card:hover .thumb::after{opacity:1}
 .seta:active{transform:translateY(-50%) scale(.95)}
 .seta svg{width:100%;height:100%}
 
+/* ---------- RODAPÉ DO PORTFÓLIO + CONTATOS ---------- */
+.rodape{position:relative}
+#pontos{position:absolute;left:24px;top:50%;transform:translateY(-50%);display:flex;gap:8px}
+.ir-contatos{display:flex;align-items:center;gap:14px;background:none;border:none;cursor:pointer;font-family:var(--font);
+  font-size:clamp(26px,3.6vw,46px);color:var(--rosa);text-transform:uppercase;text-shadow:0 0 6px rgba(255,105,184,.6);transition:transform .2s}
+.ir-contatos:hover{transform:scale(1.06)}
+.ir-contatos svg{width:clamp(36px,5vw,64px);height:clamp(36px,5vw,64px);filter:drop-shadow(4px 4px 0 var(--preto));animation:desce 1.2s ease-in-out infinite}
+#contatos{background:linear-gradient(180deg,#ee94ff 0%,#f5c4ff 55%,#fbe9ff 100%);display:flex;align-items:center;justify-content:center}
+.contatos-corpo{display:grid;grid-template-columns:minmax(220px,34%) 1fr;gap:36px;padding:22px 20px 30px;align-items:start;min-height:420px}
+.foto-contato{aspect-ratio:1/1;border:3px solid var(--rosa);background:#fff;overflow:hidden;position:relative;animation:flutua 5s ease-in-out infinite}
+.foto-contato img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.foto-contato .vazio{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--rosa-forte);padding:16px}
+.insta{display:inline-flex;align-items:center;gap:14px;text-decoration:none;margin-top:6px;transition:transform .2s}
+.insta:hover{transform:translateX(8px) scale(1.04)}
+.insta:hover .insta-ico{transform:rotate(-8deg)}
+.insta-ico{width:clamp(52px,7vw,84px);height:clamp(52px,7vw,84px);border-radius:22%;transition:transform .25s;flex:none;filter:drop-shadow(0 4px 10px rgba(255,105,184,.45))}
+.insta-nome{font-size:clamp(26px,4vw,52px);color:var(--rosa);text-transform:uppercase;text-shadow:0 0 6px rgba(255,105,184,.6);overflow-wrap:anywhere}
+.rodape-vazio{border-top:2px solid var(--preto);height:84px}
+@keyframes desce{50%{translate:0 8px}}
+@media(max-width:900px){.contatos-corpo{grid-template-columns:1fr}#pontos{position:static;transform:none;margin-right:12px}}
+
 /* ---------- ANIMAÇÕES ---------- */
 @keyframes gira{to{transform:rotate(360deg)}}
 @keyframes brilha{50%{filter:drop-shadow(0 0 22px #fff) brightness(1.15)}}
@@ -149,11 +170,44 @@ a.card:hover .thumb::after{opacity:1}
     <div class="painel">
       <header>Meu Portfólio</header>
       <div class="grade" id="grade"></div>
-      <div class="rodape" id="pontos"></div>
+      <div class="rodape">
+        <div id="pontos"></div>
+        <button class="ir-contatos" id="irContatos" aria-label="Ir para meus contatos">Meus contatos
+          <svg viewBox="0 0 100 100"><path d="M34 8h32v46h20L50 94 14 54h20Z" fill="#fff" stroke="#ffc3dd" stroke-width="8" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
     </div>
     <button class="seta" id="seta" aria-label="Próximos vídeos">
       <svg viewBox="0 0 100 100"><path d="M8 34h46V14l40 36-40 36V66H8Z" fill="#fff" stroke="#ffc3dd" stroke-width="8" stroke-linejoin="round"/></svg>
     </button>
+  </div>
+</section>
+
+<!-- ============ PÁGINA 3 ============ -->
+<section id="contatos">
+  <div class="painel-wrap">
+    <div class="painel">
+      <header>Meus Contatos</header>
+      <div class="contatos-corpo">
+        <div class="foto-contato">
+          <div class="vazio">Coloque sua imagem em<br><b>foto-contato.png</b></div>
+          <img src="foto-contato.jpeg" alt="Ilustração da Rafa" onerror="this.style.display='none'">
+        </div>
+        <a class="insta" id="insta" href="https://www.instagram.com/rafa._davinci/" target="_blank" rel="noopener" aria-label="Instagram @rafa._davinci">
+          <svg class="insta-ico" viewBox="0 0 100 100">
+            <defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#a23fd6"/><stop offset=".35" stop-color="#ee3d7a"/><stop offset=".7" stop-color="#f7803c"/><stop offset="1" stop-color="#fdd35a"/>
+            </linearGradient></defs>
+            <rect width="100" height="100" rx="22" fill="url(#ig)"/>
+            <rect x="20" y="20" width="60" height="60" rx="18" fill="none" stroke="#fff" stroke-width="7"/>
+            <circle cx="50" cy="50" r="14" fill="none" stroke="#fff" stroke-width="7"/>
+            <circle cx="68" cy="32" r="4.5" fill="#fff"/>
+          </svg>
+          <span class="insta-nome">@rafa._davinci</span>
+        </a>
+      </div>
+      <div class="rodape-vazio"></div>
+    </div>
   </div>
 </section>
 
@@ -210,6 +264,10 @@ addEventListener('resize', () => { if(nao.classList.contains('foge')) fugir(); }
 /* ---------- Botão SIM ---------- */
 document.getElementById('sim').onclick = () =>
   document.getElementById('portfolio').scrollIntoView({behavior:'smooth'});
+
+/* ---------- Seta: portfólio → contatos ---------- */
+document.getElementById('irContatos').onclick = () =>
+  document.getElementById('contatos').scrollIntoView({behavior:'smooth'});
 
 /* ---------- Portfólio / carrossel ---------- */
 const grade = document.getElementById('grade'), pontos = document.getElementById('pontos');
